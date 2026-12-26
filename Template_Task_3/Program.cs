@@ -154,9 +154,18 @@ internal class Program
     static void SeedProducts()
     {
         // Exempel på hur du lägger till en produkt i dictionaryn:
-        // products["KAFFE"] = new Product("KAFFE", "Kaffe", 15.00m, 50);
+        products["KAFFE"] = new Product("KAFFE", "Kaffe", 15.00m, 50);
+        products["CACAO"] = new Product("CACAO", "Cacao", 24.00m, 45);
+        products["BANAN"] = new Product("BANAN", "Banan", 10.00m, 70);
+        products["SOCKER"] = new Product("SOCKER", "Socker", 15.00m, 40);
+        products["PASTA"] = new Product("PASTA", "Pasta", 10.00m, 67);
+        products["CHIPS"] = new Product("CHIPS", "Chips", 28.00m, 23);
+        products["MJÖLK"] = new Product("MJÖLK", "Mjölk", 14.00m, 31);
+        products["ÄGG"] = new Product("ÄGG", "Ägg", 48.00m, 56);
+        products["BRÖD"] = new Product("BRÖD", "Bröd", 24.00m, 45);
+        products["GURKA"] = new Product("GURKA", "Gurka", 19.00m, 55);
         //
-        // TODO:
+        // DONE:
         // Lägg till minst 10 produkter i products-dictionaryn.
         // Välj egna koder, namn, priser och lagersaldon.
 
@@ -177,7 +186,7 @@ internal class Program
 
         // Fråga:
         // Varför passar Dictionary bra för ett produktregister?
-        Console.WriteLine("Svar: TODO - skriv ditt svar här");
+        Console.WriteLine("Svar: DONE - När du vill söka upp en specifik produkt slipper du med ett Dictionary gå igenom varje enskild produkt i listan, du hittar direkt den du vill ha med nyckeln.");
     }
 
     static void FindProduct()
