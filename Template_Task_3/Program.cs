@@ -185,11 +185,8 @@ internal class Program
 
         foreach (Product product in products.Values)
         {
-            Console.WriteLine($"Produkt: {product.Name} Lagervärde: {product.Price*product.Stock} ");
+            Console.WriteLine($"Produkt: {product.Name} Lagervärde: {product.Price * product.Stock} ");
         }
-
-
-
 
         // Fråga:
         // Varför passar Dictionary bra för ett produktregister?
@@ -199,20 +196,30 @@ internal class Program
     static void FindProduct()
     {
         Console.Write("Ange produktkod: ");
+        string productKey = Console.ReadLine().ToUpper();
+
+        if (products.TryGetValue(productKey, out Product? product))
+        {
+            Console.WriteLine($"{product.Name} Pris: {product.Price} Lagersaldo: {product.Stock}");
+        }
+        else
+        {
+            Console.WriteLine("Produkten finns ej");
+        }
 
 
-        // TODO:
+        // DONE:
         // Hämta produktens code
         // Gör koden till stora bokstäver med .ToUpper()
         // Slå upp produkten med TryGetValue
         // Om produkten finns, skriv ut den.
         // Om produkten saknas, skriv ett felmeddelande.
 
-        Console.WriteLine("TODO: Implementera FindProduct.");
+        //Console.WriteLine("DONE: Implementera FindProduct.");
 
         // Fråga:
         // Varför är TryGetValue bättre än att skriva products[code] direkt?
-        Console.WriteLine("Svar: TODO - skriv ditt svar här");
+        Console.WriteLine("Svar: DONE - TryGetValue returnerar en bool, true, om nyckeln finns samt värdet. Annars en false. Om man hade användt products[code] och nyckeln inte finns kastas ett exception.");
     }
 
     static void AddProduct()
