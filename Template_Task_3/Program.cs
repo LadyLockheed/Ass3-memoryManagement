@@ -27,7 +27,7 @@ internal class Program
 
         bool running = true;
 
-       do
+        do
         {
             PrintMenu();
 
@@ -129,7 +129,7 @@ internal class Program
             Console.ReadKey();
             Console.Clear();
         }
-        while(running);
+        while (running);
     }
 
     static void PrintMenu()
@@ -176,12 +176,19 @@ internal class Program
     {
         Console.WriteLine("=== Produkter ===");
 
-        // TODO:
+        // DONE:
         // Loopa igenom dictionaryn products.
         // Skriv ut varje produkt.
         // Räkna även ut totalt lagervärde.
         // Lagervärde för en produkt:
         // product.Price * product.Stock
+
+        foreach (Product product in products.Values)
+        {
+            Console.WriteLine($"Produkt: {product.Name} Lagervärde: {product.Price*product.Stock} ");
+        }
+
+
 
 
         // Fråga:
@@ -192,7 +199,7 @@ internal class Program
     static void FindProduct()
     {
         Console.Write("Ange produktkod: ");
-        
+
 
         // TODO:
         // Hämta produktens code
@@ -211,7 +218,7 @@ internal class Program
     static void AddProduct()
     {
         Console.WriteLine("TODO: Implementera AddProduct.");
-      
+
         // TODO:
         // Läs in produktkod.
         // Gör produktkoden till stora bokstäver med .ToUpper().
@@ -295,7 +302,7 @@ internal class Program
     static void AddCustomerToQueue()
     {
         Console.WriteLine("TODO: Implementera AddCustomerToQueue.");
-        
+
         // TODO:
         // Läs in kundens namn (använd InputHelpers.ReadString).
         // Skapa ett Customer-objekt med namnet.
@@ -311,7 +318,7 @@ internal class Program
     static void ServeNextCustomer()
     {
         Console.WriteLine("TODO: Implementera ServeNextCustomer.");
-        
+
         // TODO:
         // Kontrollera om customerQueue är tom — skriv meddelande om den är det.
         // Om den inte är tom:
@@ -597,7 +604,7 @@ internal class Program
             Console.WriteLine("Strängen är INTE välformad.");
         }
 
-        
+
     }
 
     static bool CheckParentheses(string text)
