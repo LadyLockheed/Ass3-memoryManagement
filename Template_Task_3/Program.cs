@@ -224,9 +224,27 @@ internal class Program
 
     static void AddProduct()
     {
-        Console.WriteLine("TODO: Implementera AddProduct.");
+        //Console.WriteLine("TODO: Implementera AddProduct.");
+        //TODO lägg till do while loop
+        Console.Write("Ange produktkod för ny vara: ");
+        string productCode = Console.ReadLine().ToUpper();
 
-        // TODO:
+        if (!products.TryGetValue(productCode, out Product? product))
+        {
+            string name = InputHelpers.ReadString("Ange produktnamn: ");
+            decimal price = InputHelpers.ReadDecimal("Ange pris: ");
+            int stock = InputHelpers.ReadInt("Ange lagersaldo: ");
+        
+            products[productCode] = new Product(productCode, name, price, stock);
+
+            logMessages.Add($"Ny produkt tillagd: {productCode}");
+        }
+        else
+        {
+            Console.WriteLine("Produkten finns redan");
+        }
+
+        // DONE:
         // Läs in produktkod.
         // Gör produktkoden till stora bokstäver med .ToUpper().
         // Kontrollera om koden redan finns i products — skriv felmeddelande om den gör det.
@@ -239,7 +257,7 @@ internal class Program
 
         // Fråga:
         // Vad är nyckeln och vad är värdet i products?
-        Console.WriteLine("Svar: TODO - skriv ditt svar här");
+        Console.WriteLine("Svar: DONE - Nyckeln är den string som krävs för att hämta en specifik produkt i dictionary. Värdet är hela Product objektet.");
     }
 
     static void ChangeStock()
