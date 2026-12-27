@@ -196,9 +196,10 @@ internal class Program
     static void FindProduct()
     {
         Console.Write("Ange produktkod: ");
-        string productKey = Console.ReadLine().ToUpper();
+        string productCodeInput = Console.ReadLine().ToUpper();
+        string productCode = InputHelpers.ReadString(productCodeInput);
 
-        if (products.TryGetValue(productKey, out Product? product))
+        if (products.TryGetValue(productCode, out Product? product))
         {
             Console.WriteLine($"{product.Name} Pris: {product.Price} Lagersaldo: {product.Stock}");
         }
@@ -206,8 +207,6 @@ internal class Program
         {
             Console.WriteLine("Produkten finns ej");
         }
-
-
         // DONE:
         // Hämta produktens code
         // Gör koden till stora bokstäver med .ToUpper()
