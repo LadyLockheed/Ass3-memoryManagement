@@ -679,25 +679,37 @@ internal class Program
         shoppingList.Remove("Smör");
         PrintListInfo(shoppingList, "Efter Remove");
 
-        // TODO:
+        int stuffCount = 0;
+        Console.WriteLine("Lägg till fyra nya stuffs");
+        do
+        {
+            string stuffToBuy = InputHelpers.ReadString($"{stuffCount+1}: ");
+            shoppingList.Add(stuffToBuy);
+            stuffCount++;
+
+        } while (stuffCount < 4);
+
+        PrintListInfo(shoppingList, "Efter 4 nya stuffs");
+
+        // DONE:
         // Lägg till minst 4 egna varor med en loop.
         // Skriv ut hela listan.
 
         // Fråga 1:
         // Vad betyder Count?
-        Console.WriteLine("Svar 1: TODO - skriv ditt svar här");
+        Console.WriteLine("Svar 1: DONE - Hur många items som finns i listan");
 
         // Fråga 2:
         // Vad betyder Capacity?
-        Console.WriteLine("Svar 2: TODO - skriv ditt svar här");
+        Console.WriteLine("Svar 2: DONE - Hur många items som totalt får plats i listan");
 
         // Fråga 3:
         // Varför ökar inte Capacity med exakt 1 varje gång?
-        Console.WriteLine("Svar 3: TODO - skriv ditt svar här");
+        Console.WriteLine("Svar 3: DONE - Jävligt bra fråga. Vet bara att den sätts by default till 4 så fort man lagt till ett element i listan. Ökar sen till 8.");
 
         // Fråga 4:
         // Minskar Capacity automatiskt när element tas bort?
-        Console.WriteLine("Svar 4: TODO - skriv ditt svar här");
+        Console.WriteLine("Svar 4: DONE - Nope!");
     }
 
     static void PrintListInfo(List<string> list, string message)
