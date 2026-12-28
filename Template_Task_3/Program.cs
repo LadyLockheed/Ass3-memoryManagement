@@ -448,7 +448,22 @@ internal class Program
     {
         Console.WriteLine("=== Kundkö ===");
 
-        // TODO:
+        if (customerQueue.Count() == 0)
+        {
+            Console.WriteLine("Kön är tom");
+
+        }
+        else
+        {
+            var i = 1;
+            foreach (var item in customerQueue)
+            {
+                Console.WriteLine($"{i}. {item}");
+                i++;
+            }
+        }
+
+        // DONE:
         // Om customerQueue är tom, skriv att kön är tom.
         // Annars: loopa igenom customerQueue med en räknare.
         // Skriv ut platsnummer, namn och tidsstämpel för varje kund.
@@ -460,7 +475,7 @@ internal class Program
         //
         // Tips: foreach fungerar på Queue utan att ta bort elementen.
 
-        Console.WriteLine("TODO: Implementera PrintCustomerQueue.");
+        //Console.WriteLine("DONE: Implementera PrintCustomerQueue.");
     }
 
     #endregion
