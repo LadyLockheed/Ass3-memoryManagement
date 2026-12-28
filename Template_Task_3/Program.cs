@@ -799,11 +799,28 @@ internal class Program
     {
         Dictionary<string, int> wordCounts = new Dictionary<string, int>();
 
-        // TODO:
+
+        string[] wordsArray = text.Split(new char[]{' ', '!', '?', ':', ';', '.' }, StringSplitOptions.RemoveEmptyEntries);
+ 
+        for (int i = 0; i < wordsArray.Length; i++)
+        {
+           string key = wordsArray[i].ToLower();
+
+            if (wordCounts.ContainsKey(key))
+            {
+                wordCounts[key]++;
+            }
+            else
+            {
+                wordCounts.Add(key, 1); 
+            }
+            
+        }
+        // DONE:
         // Dela upp text i ord med string.Split.
         // Separera på: mellanslag (ett eller flera), punkt, !, ?, :, ;
         // Tips: string[] words = text.Split(new char[] { ' ', '.', '!', '?', ':', ';' },
-        //                                   StringSplitOptions.RemoveEmptyEntries);
+        //                                  StringSplitOptions.RemoveEmptyEntries);
         //
         // Loopa igenom orden.
         // Gör varje ord till gemener med .ToLower() så att "Hej" och "hej" räknas som samma.
@@ -812,7 +829,7 @@ internal class Program
 
         // Fråga:
         // Vad är nyckeln och vad är värdet i wordCounts?
-        Console.WriteLine("Svar: TODO - skriv ditt svar här");
+        Console.WriteLine("Svar: DONE - Ordet är nyckeln som krävs för att hitta värdet/siffran/antalet ord");
 
         return wordCounts;
     }
