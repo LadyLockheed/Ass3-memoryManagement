@@ -604,7 +604,7 @@ internal class Program
         //Alternativ där man skriver in en mening istället------------
 
         string inputSentence = InputHelpers.ReadString("Skriv in valfri mening: ");
-      
+
         //Fyll på stacken med ord
         Stack<string> words = new(inputSentence.Split(' '));
 
@@ -631,7 +631,7 @@ internal class Program
     {
         Console.WriteLine("=== Logg ===");
 
-        if(logMessages.Count == 0)
+        if (logMessages.Count == 0)
         {
             Console.WriteLine("Det finns inga meddelanden i loggen");
             return;
@@ -683,7 +683,7 @@ internal class Program
         Console.WriteLine("Lägg till fyra nya stuffs");
         do
         {
-            string stuffToBuy = InputHelpers.ReadString($"{stuffCount+1}: ");
+            string stuffToBuy = InputHelpers.ReadString($"{stuffCount + 1}: ");
             shoppingList.Add(stuffToBuy);
             stuffCount++;
 
@@ -731,26 +731,38 @@ internal class Program
 
         string[] weekdays = ["Måndag", "Tisdag", "Onsdag", "Torsdag", "Fredag"];
 
-        // TODO:
+        Console.WriteLine("Med for loop");
+        for (int i = 0; i < weekdays.Length; i++)
+        {
+            Console.WriteLine(weekdays[i]);
+        }
+
+        Console.WriteLine("Med foreach");
+        foreach (var day in weekdays)
+        {
+            Console.WriteLine(day);
+        }
+
+        // DONE:
         // Skriv ut alla veckodagar med en for-loop.
         // Tips: använd weekdays.Length för att veta hur många element det finns.
 
-        // TODO:
+        // DONE:
         // Skriv ut alla veckodagar med foreach.
 
-        Console.WriteLine("TODO: Implementera utskrifter i ArrayLab.");
+        //Console.WriteLine("DONE: Implementera utskrifter i ArrayLab.");
 
         // Fråga 1:
         // När passar en array bättre än en List?
-        Console.WriteLine("Svar 1: TODO - skriv ditt svar här");
+        Console.WriteLine("Svar 1: DONE - När man har ett bestämt antal element, listans längd kommer inte ändras");
 
         // Fråga 2:
         // Vad händer om du försöker skriva weekdays[5]?
-        Console.WriteLine("Svar 2: TODO - skriv ditt svar här");
+        Console.WriteLine("Svar 2: DONE - Man får ett 'System.IndexOutOfRangeException: Index was outside the bounds of the array.' Dvs i det här fallet finns inte index 5 eftersom index i Arrays börjar på 0 ");
 
         // Fråga 3:
         // Varför måste arrayens storlek anges från början?
-        Console.WriteLine("Svar 3: TODO - skriv ditt svar här");
+        Console.WriteLine("Svar 3: DONE - En Array har en bestämd storlek. Den kan inte växa eller krympa efter den har skapats");
     }
 
     #endregion
