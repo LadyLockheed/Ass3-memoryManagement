@@ -376,9 +376,27 @@ internal class Program
 
     static void AddCustomerToQueue()
     {
-        Console.WriteLine("TODO: Implementera AddCustomerToQueue.");
+        //Console.WriteLine("DONE: Implementera AddCustomerToQueue.");
 
-        // TODO:
+        string name = InputHelpers.ReadString("Ange ditt namn: ");
+        Customer customer = new(name); //Skapa nytt customerobjekt
+        customerQueue.Enqueue(customer); //lägg till kunden i kön
+
+        //kopiera Queue-kön till en array för att kunna iterera över och plocka ut indexplats
+        Customer[] customerArray = customerQueue.ToArray();
+
+        for (int i = 0; i < customerArray.Length; i++)
+        {
+            if (customerArray[i].Name == name)
+            {
+                //lägg till 1 på indexplats eftersom index startar på 0 och det låter konstigt för en kund
+                Console.WriteLine($"Kunden {name} har lagts till och har plats {i+1} i kön");
+            }
+        }
+
+        logMessages.Add("En ny kund har lagts till");
+
+        // DONE:
         // Läs in kundens namn (använd InputHelpers.ReadString).
         // Skapa ett Customer-objekt med namnet.
         // Lägg kunden i customerQueue med Enqueue.
@@ -387,7 +405,7 @@ internal class Program
 
         // Fråga:
         // Vad betyder FIFO?
-        Console.WriteLine("Svar: TODO - skriv ditt svar här");
+        Console.WriteLine("Svar: DONE - First in, First Out");
     }
 
     static void ServeNextCustomer()
