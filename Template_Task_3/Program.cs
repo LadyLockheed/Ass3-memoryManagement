@@ -530,7 +530,7 @@ internal class Program
         //Remove customer from queue
         customerQueue.Dequeue();// Väljer att ta bort kunden  för att se vem som är näst att betjänas.
 
-        // TODO:
+        // DONE:
         // Kontrollera om customerQueue är tom — skriv meddelande om den är det.
         // Använd Peek för att se vilken kund som står först (utan att ta bort dem).
         // Läs in produktkod.
@@ -554,9 +554,24 @@ internal class Program
 
     static void UndoLastSale()
     {
-        Console.WriteLine("TODO: Implementera UndoLastSale.");
+        //Console.WriteLine("DONE: Implementera UndoLastSale.");
 
-        // TODO:
+        if (saleHistory.Count == 0)
+        {
+            Console.WriteLine("Det finns inga försäljningar");
+            return;
+        }
+
+        Sale latestSale = saleHistory.Pop();
+
+        Product productToReturn = products[latestSale.ProductCode];
+
+        productToReturn.Stock++;
+
+        logMessages.Add($"Produkt {productToReturn.Name} returnerades");
+        Console.WriteLine($"Produkt {productToReturn.Name} returnerades");
+
+        // DONE:
         // Kontrollera om saleHistory är tom — skriv meddelande om den är det.
         // Om den inte är tom:
         // Använd Pop för att hämta och ta bort senaste försäljningen.
@@ -566,7 +581,7 @@ internal class Program
 
         // Fråga:
         // Vad betyder LIFO?
-        Console.WriteLine("Svar: TODO - skriv ditt svar här");
+        Console.WriteLine("Svar: DONE - Last In First Out");
     }
 
     static void ReverseTextLab()
