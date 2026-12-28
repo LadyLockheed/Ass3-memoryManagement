@@ -1,4 +1,5 @@
 ﻿using System.Collections;
+using System.Reflection;
 using System.Xml.Linq;
 using Template_Task_3.DemoClasses;
 using Template_Task_3.Helpers;
@@ -378,6 +379,13 @@ internal class Program
     {
         //Console.WriteLine("DONE: Implementera AddCustomerToQueue.");
 
+        //Mock
+        //Skapar två kunder och lägger till dom i listan
+        Customer customer1 = new("Arwen");
+        customerQueue.Enqueue(customer1);
+        Customer customer2 = new("Frodo");
+        customerQueue.Enqueue(customer2);
+
         string name = InputHelpers.ReadString("Ange ditt namn: ");
         Customer customer = new(name); //Skapa nytt customerobjekt
         customerQueue.Enqueue(customer); //lägg till kunden i kön
@@ -390,7 +398,7 @@ internal class Program
             if (customerArray[i].Name == name)
             {
                 //lägg till 1 på indexplats eftersom index startar på 0 och det låter konstigt för en kund
-                Console.WriteLine($"Kunden {name} har lagts till och har plats {i+1} i kön");
+                Console.WriteLine($"Kunden {name} har lagts till och har plats {i + 1} i kön");
             }
         }
 
@@ -410,9 +418,21 @@ internal class Program
 
     static void ServeNextCustomer()
     {
-        Console.WriteLine("TODO: Implementera ServeNextCustomer.");
+        //Console.WriteLine("DONE: Implementera ServeNextCustomer.");
 
-        // TODO:
+        if (customerQueue.Count() == 0)
+        {
+            Console.WriteLine("Kön är tom.");
+            Console.WriteLine("Välj menyval 5 för att lägga till kunder (två mockade kunder läggs även till automatiskt)");
+        }
+        else
+        {
+            Customer latestServed = customerQueue.Dequeue(); //Skapa återanvändbar variabel för att bara använda dequeue en gång så man inte tar bort fler kunder än man ska
+            Console.WriteLine($"{latestServed} blev precis betjänad");
+            logMessages.Add($"{latestServed} blev precis betjänad");
+        }
+
+        // DONE:
         // Kontrollera om customerQueue är tom — skriv meddelande om den är det.
         // Om den inte är tom:
         // Använd Dequeue för att ta bort och hämta den första kunden.
@@ -421,7 +441,7 @@ internal class Program
 
         // Fråga:
         // Varför passar Queue bättre än Stack för en kundkö?
-        Console.WriteLine("Svar: TODO - skriv ditt svar här");
+        Console.WriteLine("Svar: DONE - En stack är en LIFO; Last In, First Out. Taskigt mot kunder. Används bara när man ska dra ner på personal :P ");
     }
 
     static void PrintCustomerQueue()
