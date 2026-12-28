@@ -586,12 +586,33 @@ internal class Program
 
     static void ReverseTextLab()
     {
-        Console.WriteLine("=== Stack-labb: vänd text ===");
-        Console.WriteLine("TODO: Implementera ReverseTextLab.");
+        // Jag har två alternativ då jag var osäker på vad som menades med text; ord eller en mening
 
-        // TODO:
-        // Läs in en text från användaren.
-        // Skriv ut texten bakofram använd en lämplig collektion.
+        Console.WriteLine("=== Stack-labb: vänd text ===");
+        //Console.WriteLine("DONE: Implementera ReverseTextLab.");
+
+        string inputWord = InputHelpers.ReadString("Skriv in valfritt ord: ");
+
+        Stack<char> letters = new(inputWord);
+
+        //Printa varje bokstav i stacken
+        while (letters.Count > 0)
+        {
+            Console.WriteLine(letters.Pop());
+        }
+
+        //Alternativ där man skriver in en mening istället------------
+
+        string inputSentence = InputHelpers.ReadString("Skriv in valfri mening: ");
+      
+        //Fyll på stacken med ord
+        Stack<string> words = new(inputSentence.Split(' '));
+
+        //Printa varje ord i stacken
+        while (words.Count > 0)
+        {
+            Console.WriteLine(words.Pop());
+        }
     }
 
     #endregion
