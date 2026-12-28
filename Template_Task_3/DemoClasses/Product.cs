@@ -5,7 +5,18 @@ public class Product
     public string Code { get; set; }
     public string Name { get; set; }
     public decimal Price { get; set; }
-    public int Stock { get; set; }
+
+    public int Stock
+    {
+        get; set
+        {
+            if (value < 0)
+            {
+                throw new ArgumentOutOfRangeException(nameof(value), "Lagersaldo kan inte vara negativt.");
+            }
+            field = value;
+        }
+    }
 
     public Product(string code, string name, decimal price, int stock)
     {

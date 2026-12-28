@@ -1,4 +1,6 @@
-﻿using Template_Task_3.DemoClasses;
+﻿using System.Collections;
+using System.Xml.Linq;
+using Template_Task_3.DemoClasses;
 using Template_Task_3.Helpers;
 using Template_Task_3.StackAndHeap;
 
@@ -225,8 +227,8 @@ internal class Program
     {
         //Console.WriteLine("TODO: Implementera AddProduct.");
         //TODO lägg till do while loop
-        Console.Write("Ange produktkod för ny vara: ");
-        string productCode = Console.ReadLine().ToUpper();
+
+        string productCode = InputHelpers.ReadString("Ange produktkod för ny vara: ").ToUpper();
 
         if (!products.TryGetValue(productCode, out Product? product))
         {
@@ -261,8 +263,40 @@ internal class Program
 
     static void ChangeStock()
     {
-        Console.WriteLine("TODO: Implementera ChangeStock.");
-        // TODO:
+        //Console.WriteLine("DONE: Implementera ChangeStock.");
+        bool success = false;
+
+        do
+        {
+            string productCode = InputHelpers.ReadString("Ange produktkod:").ToUpper();
+
+            // Check if produc exist
+            if (products.TryGetValue(productCode, out Product? product))
+            {
+                int updatedStock = InputHelpers.ReadInt("Ange nytt lagersaldo: ");
+                // check if new stock is a negative value
+                if(updatedStock < 0)
+                {
+                    Console.WriteLine("Lagersaldo kan ej vara negativt");
+                }
+                // if positive value, add new stock value
+                else
+                {
+                    product.Stock = updatedStock;
+                    Console.WriteLine("Lagersaldo uppdaterat");
+                    success = true;
+                    logMessages.Add($"Lagersaldo uppdaterat för: {productCode}");
+                }
+            }
+            // if product does not exist
+            else
+            {
+                Console.WriteLine("Produkten hittades ej");
+            }
+
+        } while (!success);
+       
+        // DONE:
         // Läs in produktkod.
         // Slå upp produkten med TryGetValue.
         // Läs in nytt lagersaldo från användaren.
