@@ -631,15 +631,26 @@ internal class Program
     {
         Console.WriteLine("=== Logg ===");
 
-        // TODO:
+        if(logMessages.Count == 0)
+        {
+            Console.WriteLine("Det finns inga meddelanden i loggen");
+            return;
+        }
+
+        foreach (string message in logMessages)
+        {
+            Console.WriteLine(message);
+        }
+
+        //Console.WriteLine("DONE: Implementera PrintLog.");
+
+        // DONE:
         // Om logMessages är tom, skriv "Inga loggmeddelanden finns."
         // Annars: loopa igenom logMessages och skriv ut varje meddelande.
 
-        Console.WriteLine("TODO: Implementera PrintLog.");
-
         // Fråga:
         // Varför passar List bra för loggmeddelanden?
-        Console.WriteLine("Svar: TODO - skriv ditt svar här");
+        Console.WriteLine("Svar: DONE - Man får ut ärendena i den ordningen de lades in. Först in visas först i listan.");
     }
 
     static void ListLab()
