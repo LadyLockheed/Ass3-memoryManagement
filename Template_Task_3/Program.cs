@@ -488,6 +488,48 @@ internal class Program
 
     static void SellProduct()
     {
+
+        //Check if queue is empty
+        if (customerQueue.Count() == 0)
+        {
+            Console.WriteLine("Kön är tom");
+            return;
+        }
+
+        string productCode = InputHelpers.ReadString("Ange produktkod: ").ToUpper();
+
+        //Check if product exists
+        if (!products.TryGetValue(productCode, out Product? product))
+        {
+
+            Console.WriteLine("Produkten hittades ej");
+            return;
+        }
+
+        //Check if product is in stock
+        if (product.Stock == 0)
+        {
+            Console.WriteLine("Produkten är slut i lager");
+            return;
+        }
+
+
+        Customer currentCustomer = customerQueue.Peek();
+
+        //Make sale
+        Sale newSale = new(productCode, product.Name, product.Price, currentCustomer.Name);
+        saleHistory.Push(newSale);
+
+        //Remove one from stock
+        product.Stock--;
+
+        //log message
+        logMessages.Add($"Produkt {product.Name} är såld till {currentCustomer.Name}");
+        Console.WriteLine($"Produkt {product.Name} är såld till {currentCustomer.Name}");
+
+        //Remove customer from queue
+        customerQueue.Dequeue();// Väljer att ta bort kunden  för att se vem som är näst att betjänas.
+
         // TODO:
         // Kontrollera om customerQueue är tom — skriv meddelande om den är det.
         // Använd Peek för att se vilken kund som står först (utan att ta bort dem).
@@ -503,11 +545,11 @@ internal class Program
         // Bestäm om kunden ska tas bort från kön efter köp eller inte.
         // Motivera ditt val i kommentar.
 
-        Console.WriteLine("TODO: Implementera SellProduct.");
+        //Console.WriteLine("DONE: Implementera SellProduct.");
 
         // Fråga:
         // Varför sparar vi försäljningar i en Stack?
-        Console.WriteLine("Svar: TODO - skriv ditt svar här");
+        Console.WriteLine("Svar: Mer logiskt när man ska ångra försäljningar. Man tar från det sista som kom in i listan, dvs den färskaste försäljningen");
     }
 
     static void UndoLastSale()
