@@ -235,7 +235,7 @@ internal class Program
             string name = InputHelpers.ReadString("Ange produktnamn: ");
             decimal price = InputHelpers.ReadDecimal("Ange pris: ");
             int stock = InputHelpers.ReadInt("Ange lagersaldo: ");
-        
+
             products[productCode] = new Product(productCode, name, price, stock);
 
             logMessages.Add($"Ny produkt tillagd: {productCode}");
@@ -268,14 +268,14 @@ internal class Program
 
         do
         {
-            string productCode = InputHelpers.ReadString("Ange produktkod:").ToUpper();
+            string productCode = InputHelpers.ReadString("Ange produktkod: ").ToUpper();
 
             // Check if produc exist
             if (products.TryGetValue(productCode, out Product? product))
             {
                 int updatedStock = InputHelpers.ReadInt("Ange nytt lagersaldo: ");
                 // check if new stock is a negative value
-                if(updatedStock < 0)
+                if (updatedStock < 0)
                 {
                     Console.WriteLine("Lagersaldo kan ej vara negativt");
                 }
@@ -295,7 +295,7 @@ internal class Program
             }
 
         } while (!success);
-       
+
         // DONE:
         // Läs in produktkod.
         // Slå upp produkten med TryGetValue.
@@ -333,7 +333,25 @@ internal class Program
 
     static decimal GetPriceBetter(string code)
     {
-        // TODO:
+        Dictionary<string, decimal> prices = new()
+        {
+            ["KAF"] = 15,
+            ["TE"] = 12,
+            ["BUL"] = 18,
+            ["MCK"] = 35,
+        };
+
+        if (prices.TryGetValue(code, out decimal price))
+        {
+            Console.WriteLine($"Price: {price}");
+            return price;
+        }
+        else
+        {
+            return -1;
+        }
+
+        // DONE:
         // Skriv om GetPriceBad med en lokal Dictionary istället för if/else.
         // Samma fyra produkter och priser som i GetPriceBad ska finnas.
         // Använd TryGetValue för att slå upp priset.
@@ -344,9 +362,8 @@ internal class Program
 
         // Fråga:
         // Varför är Dictionary-lösningen bättre än många if/else-satser?
-        Console.WriteLine("Svar: TODO - skriv ditt svar här");
+        Console.WriteLine("Svar: DONE - Med många produkter blir en switch svår att överblicka och underhålla. En Dictionary kommer dessuom med färdiga metoder för att lägga till nya värden och håller koll på om det finns dubletter (kastar undantag ifall man försöker lägga till en key som redan finns)");
 
-        return -1;
     }
 
     #endregion
