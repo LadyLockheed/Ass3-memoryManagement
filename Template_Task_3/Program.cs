@@ -7,6 +7,20 @@ using Template_Task_3.StackAndHeap;
 
 namespace Template_Task_3;
 
+//Fråga 1
+// Stacken: en hög med tallrikar. Den sista in är den som hamnar på toppen. För att komma åt övriga tallrikar måste man lyfta bort den senaste/översta först.
+// När tex en metod är körd kastas från stacken, den städar alltså sig själv
+// Heapen: Är som en hög av nånting. Man kan ta vad som helst från högen så länge man vet vad man vill ha. Den städar inte sig själv dock. 
+
+//Fråga 2
+// Value types: Lagras där de deklareras, dvs på stacken eller heapen. Är typer från System.ValueType.
+// Reference types: Lagras på heapen. Ärvs från System.Object
+
+//Fråga 3
+// I ReturnValue returneras 3 därför att x och y är två olika variabler. Y kopierar bara värdet från x. x fortsätter att vara 3 genom hela funktionen
+// I RturnValue2 returneras 4 därför att MyInt är en klass. Det skapas upp tbå objekt där x och y pekar på varsinn. Därefter refereras y om till samma som x refererar till. Via y ändras sedan myValue i det första objektet. Därför blir det 4 även för x.MyValue
+
+
 internal class Program
 {
     // Dictionary: snabb uppslagning av produkter via produktkod (key = kod, value = produkt)
