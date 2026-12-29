@@ -25,7 +25,7 @@ internal class Program
 
     static void Main(string[] args)
     {
-        //ToDo implementera 
+        //DONE implementera 
         SeedProducts();
 
         bool running = true;
@@ -924,6 +924,7 @@ internal class Program
 
     static void MemoryLab()
     {
+        //Value type aka stapel med tallrikar
         Console.WriteLine("=== Value type: int ===");
 
         int number1 = 10;
@@ -935,6 +936,7 @@ internal class Program
         Console.WriteLine($"number2: {number2}");
 
         Console.WriteLine();
+        //Struct, lurig jävel som ser ut som en tvätthög men är en stapel med tallrikar
         Console.WriteLine("=== Value type: struct ===");
 
         ScoreValue score1 = new ScoreValue(10);
@@ -946,11 +948,16 @@ internal class Program
         Console.WriteLine($"score2.Points: {score2.Points}");
 
         Console.WriteLine();
+        // Reference type aka tvätthög
         Console.WriteLine("=== Reference type: class ===");
 
+        //Här skapas bara en instans av objektet ScoreReference (10)
         ScoreReference refScore1 = new ScoreReference(10);
-        ScoreReference refScore2 = refScore1;
+       // Console.WriteLine($"refScore1.Points FÖRE VÄRDET SÄTTS OM: {refScore1.Points}");
 
+        //Den här pekar på det första objektet (10)
+        ScoreReference refScore2 = refScore1;
+        //Pekar fortfarnde på första objektet och ändrar till 99
         refScore2.Points = 99;
 
         Console.WriteLine($"refScore1.Points: {refScore1.Points}");
@@ -959,7 +966,9 @@ internal class Program
         Console.WriteLine();
         Console.WriteLine("=== Reference type: Product ===");
 
+        //Skapa ETT object
         Product product1 = new Product("KAF", "Kaffe", 15, 20);
+        //Peka variabel mot det första objektet
         Product product2 = product1;
 
         product2.Stock = 0;
@@ -969,31 +978,33 @@ internal class Program
 
         // Fråga 1:
         // Varför ändras inte number1 när number2 ändras?
-        Console.WriteLine("Svar 1: TODO - skriv ditt svar här");
+        Console.WriteLine("Svar 1: DONE - number2 kopierar bara värdet från number1, de är i övrigt helt separata och bryr sig inte om varandras skit ");
 
         // Fråga 2:
         // Varför ändras inte score1.Points när score2.Points ändras?
-        Console.WriteLine("Svar 2: TODO - skriv ditt svar här");
+        Console.WriteLine("Svar 2: DONE - struct ser ut som en klass men är en value type, dvs som en mall för ett värde. ");
 
         // Fråga 3:
         // Varför ändras product1.Stock när product2.Stock ändras?
-        Console.WriteLine("Svar 3: TODO - skriv ditt svar här");
+        Console.WriteLine("Svar 3: DONE - finns bara en instans och båda variablerna pekar mot samma objekt");
 
         // Fråga 4:
         // Är Product en value type eller reference type?
-        Console.WriteLine("Svar 4: TODO - skriv ditt svar här");
+        Console.WriteLine("Svar 4: DONE - reference type");
 
         // Fråga 5:
         // Vad ligger på heapen i Product-exemplet?
-        Console.WriteLine("Svar 5: TODO - skriv ditt svar här");
+        Console.WriteLine("Svar 5: DONE - Objektet man skapar med new()");
 
         // Fråga 6:
         // Vad innebär det att två variabler kan peka på samma objekt?
-        Console.WriteLine("Svar 6: TODO - skriv ditt svar här");
+        Console.WriteLine("Svar 6: DONE - De både pekar (refererar) till samma objekt på heapen");
 
         // Fråga 7:
         // Vad är skillnaden mellan stacken i minnet och Stack<T> som datastruktur?
-        Console.WriteLine("Svar 7: TODO - skriv ditt svar här");
+        Console.WriteLine("Svar 7: DONE - Stack<T> är en strukturur jag skapar upp själv, den ligger dock på heapen eftersom den är en klass. Stacken i minnet sköter inte jag. ");
+
+        
     }
 
     #endregion
