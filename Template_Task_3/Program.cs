@@ -780,7 +780,7 @@ internal class Program
         Console.WriteLine("Skriv en mening:");
         string text = ReadLine;
 
-        //ToDo: Skriv koden för CountWords
+        //DONE: Skriv koden för CountWords
         Dictionary<string, int> wordCounts = CountWords(text);
 
         Console.WriteLine("Resultat:");
