@@ -851,8 +851,8 @@ internal class Program
         // (()                            false
         // (                              false
         // )                              false
-        Console.WriteLine("Skriv en kodrad eller parentessträng:");
-        string input = ReadLine;
+        //Console.WriteLine("Skriv en kodrad eller parentessträng:");
+        string input = InputHelpers.ReadString("Skriv en kodrad eller parentessträng:");
 
         //ToDo skriv koden för CheckParantheses
         bool isCorrect = CheckParentheses(input);
@@ -871,7 +871,37 @@ internal class Program
 
     static bool CheckParentheses(string text)
     {
-        // TODO:
+        Stack<char> openers= new();
+        Dictionary<char, char> pairs = new()
+        {
+            [')'] = '(',
+            [']'] = '[',
+            ['}'] = '{'
+        };
+
+        foreach (char character in text)
+        {
+            //Kollar VÄRDET i Dictionary (dvs öppnorna)
+            if (pairs.ContainsValue(character))
+            {
+                //Lägger till char i Stack
+                openers.Push(character);
+            }
+            //Kollar NYCKLARNA i Dictionary (dvs slutorna)
+            else if (pairs.TryGetValue(character, out char expectedOpener))
+            {
+                // Fel om inget är öppet, eller om fel sort öppnades sist
+                if (!openers.TryPop(out char lastOpener) || lastOpener != expectedOpener)
+                {
+                    return false;
+                }
+            }
+        }
+
+        // Kvarvarande öppnare har aldrig stängts
+        return openers.Count == 0;
+
+        // DONE:
         // Använd en Stack<char> och en Dictionary<char, char>.
         //
         // Tips Dictionary:
@@ -884,9 +914,8 @@ internal class Program
         //
         // Fråga:
         // Varför är Dictionary + Stack bättre än bara Stack med if/else för matchningen?
-        Console.WriteLine("Svar: TODO - skriv ditt svar här");
+        Console.WriteLine("Svar: DONE - man slipper en if else för varje tecken");
 
-        return false;
     }
 
     // ============================================================
